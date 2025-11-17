@@ -1178,7 +1178,7 @@ int
     // parse the message for display.  role to parse is the OTHER guy
 //    parse_role = OSDP_ROLE_CP; if (ctx->role EQUALS OSDP_ROLE_CP) parse_role = OSDP_ROLE_PD;
     status_monitor = osdp_parse_message (ctx, OSDP_ROLE_MONITOR, //parse_role,
-      &m, &returned_hdr);
+      &m, &returned_hdr, NULL);
     if (ctx->verbosity > 8)
       if (status_monitor != ST_OK)
       {

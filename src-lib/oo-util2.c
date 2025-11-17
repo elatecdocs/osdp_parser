@@ -543,7 +543,7 @@ int
       if (ctx->role EQUALS OSDP_ROLE_ACU)
         parse_role = OSDP_ROLE_PD;
       status_monitor = osdp_parse_message (ctx, parse_role,
-        &m, &returned_hdr);
+        &m, &returned_hdr, NULL);
       if (status_monitor != ST_OK)
       {
         if (ctx->verbosity > 3)

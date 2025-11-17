@@ -83,7 +83,7 @@ int
       bytes_from_string(argv [1], osdp_message_bytes, &osdp_message_length);
       m.ptr = (unsigned char *)osdp_message_bytes;
       m.lth = osdp_message_length;
-      status = osdp_parse_message (ctx, OSDP_ROLE_MONITOR, &m, &returned_hdr);
+      status = osdp_parse_message (ctx, OSDP_ROLE_MONITOR, &m, &returned_hdr, NULL);
       if (status EQUALS ST_OK)
         (void)monitor_osdp_message (ctx, &m);
     };

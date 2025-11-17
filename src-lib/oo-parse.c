@@ -53,7 +53,9 @@ int
     (OSDP_CONTEXT *context,
     int role,
     OSDP_MSG *m,
-    OSDP_HDR *returned_hdr)
+    OSDP_HDR *returned_hdr,
+    FILE *logger
+)
 
 { /* osdp_parse_message */
 
@@ -724,12 +726,13 @@ fprintf(stderr, "lstat 1000\n");
           fprintf(context->log, "Bad CRC: Got %04x Expected %04x\n",
             wire_crc, parsed_crc);
         };
-        status = ST_BAD_CRC;
-        context->crc_errs ++;
-        if (context->role EQUALS OSDP_ROLE_ACU)
-          osdp_test_set_status(OOC_SYMBOL_CRC_bad_response, OCONFORM_EXERCISED);
-        else
-          osdp_test_set_status(OOC_SYMBOL_CRC_bad_command, OCONFORM_EXERCISED);
+// BAG
+//        status = ST_BAD_CRC;
+//        context->crc_errs ++;
+//        if (context->role EQUALS OSDP_ROLE_ACU)
+//          osdp_test_set_status(OOC_SYMBOL_CRC_bad_response, OCONFORM_EXERCISED);
+//        else
+//          osdp_test_set_status(OOC_SYMBOL_CRC_bad_command, OCONFORM_EXERCISED);
       };
       if (status EQUALS ST_OK)
       {
@@ -958,8 +961,11 @@ fprintf(stderr, "DEBUG: bad sequence. wire_sequence %d\n", wire_sequence);
         (returned_hdr->cmd_s != OSDP_ACK)) ||
         (context->verbosity > 3))
       {
-        fprintf (context->log, "%s\n", log_line);
-        fflush (context->log);
+        // BAG Orig:
+        // fprintf (context->log, "%s\n", log_line);
+        // fflush (context->log);
+        fprintf (logger, "%s\n", log_line);
+        fflush (logger);
       };
       tlogmsg [0] = 0; tlogmsg2 [0] = 0;
     };

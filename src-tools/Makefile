@@ -18,7 +18,7 @@
 # http://www.securityindustry.org
 
 PROGS=osdp-dump osdp-sc-calc
-CGI_PROGS=osdp-decode osdp-packet-decode
+CGI_PROGS=osdp-decode json_parser
 ACTIONS=\
   osdp_ACK osdp_ACURXSIZE osdp_BIOMATCH osdp_BIOMATCHR osdp_BIOREAD osdp_BIOREADR osdp_BUSY osdp_BUZ osdp_CAP osdp_CCRYPT osdp_CHLNG osdp_COM osdp_COMSET osdp_CRAUTH osdp_CRAUTHR \
   osdp_DATA osdp_DIAG osdp_FILETRANSFER osdp_FTSTAT osdp_GENAUTH osdp_GENAUTHR osdp_ID osdp_ISTAT osdp_ISTATR osdp_KEEPACTIVE osdp_KEYPAD osdp_KEYSET \
@@ -29,7 +29,7 @@ OSDPINCLUDE=../include
 OSDPBUILD=../opt/osdp-conformance
 OSDPLIB=${OSDPBUILD}/lib
 CC=gcc
-CFLAGS=-c -g -I${OSDPINCLUDE} -I/opt/osdp-conformance/include -Wall -Werror
+CFLAGS=-c -g -I./ -I${OSDPINCLUDE} -I/opt/osdp-conformance/include -Wall -Werror
 LINK=${CC}
 LDFLAGS=-g /opt/osdp-conformance/lib/aes.o -L ${OSDPLIB} -l osdp-conformance -ljansson
 
@@ -62,11 +62,17 @@ osdp-dump.o:	osdp-dump.c ${OSDPINCLUDE}/open-osdp.h
 osdp-dump-util.o:	osdp-dump-util.c
 	${CC} ${CFLAGS} osdp-dump-util.c
 
-osdp-packet-decode:	osdp-packet-decode.o Makefile
-	${LINK} -o osdp-packet-decode -g osdp-packet-decode.o ${LDFLAGS}
+#osdp-packet-decode:	osdp-packet-decode.o Makefile
+#	${LINK} -o osdp-packet-decode -g osdp-packet-decode.o ${LDFLAGS}
 
 osdp-packet-decode.o:	osdp-packet-decode.c
 	${CC} ${CFLAGS} osdp-packet-decode.c
+
+json_parser.o: json_parser.c
+	${CC} ${CFLAGS} json_parser.c
+
+json_parser:	json_parser.o osdp-packet-decode.o
+	${LINK} -o json_parser json_parser.o osdp-packet-decode.o ${LDFLAGS}
 
 osdp-sc-calc:	osdp-sc-calc.o osdp-dump-util.o Makefile
 	${LINK} -o osdp-sc-calc -g osdp-sc-calc.o osdp-dump-util.o ${LDFLAGS}

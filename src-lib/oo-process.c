@@ -63,7 +63,7 @@ int
 
   msg.lth = osdp_buf->next;
   msg.ptr = osdp_buf->buf;
-  status = osdp_parse_message (&context, context.role, &msg, &parsed_msg);
+  status = osdp_parse_message (&context, context.role, &msg, &parsed_msg, NULL);
   if (status EQUALS ST_OSDP_BAD_PD_SEQUENCE)
   {
     unsigned short int current_check_value;

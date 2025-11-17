@@ -1181,7 +1181,8 @@ int osdp_get_capabilities(OSDP_CONTEXT *ctx, unsigned char *capabilities_list, i
 int osdp_get_key_slot (OSDP_CONTEXT *ctx, OSDP_MSG *msg, int *key_slot);
 char *osdp_led_color_lookup(unsigned char led_color_number);
 int osdp_log_summary(OSDP_CONTEXT *ctx);
-int osdp_parse_message (OSDP_CONTEXT *context, int role, OSDP_MSG *m, OSDP_HDR *h);
+// BAG Orig:  int osdp_parse_message (OSDP_CONTEXT *context, int role, OSDP_MSG *m, OSDP_HDR *h);
+int osdp_parse_message (OSDP_CONTEXT *context, int role, OSDP_MSG *m, OSDP_HDR *h, FILE *logger);
 char *osdp_pdcap_function(int func);
 void osdp_quadByte_to_array(unsigned int i, unsigned char a [4]);
 void osdp_reset_background_timer (OSDP_CONTEXT *ctx);

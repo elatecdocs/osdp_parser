@@ -28,6 +28,8 @@
 
 #include <open-osdp.h>
 #include <osdp_conformance.h>
+#include <osdp-packet-decode.h> // int processData()
+
 OSDP_OUT_CMD current_output_command [16];
 OSDP_CONTEXT context;
 unsigned char creds_buffer_a [64*1024];
@@ -49,11 +51,13 @@ void
     char *bytes,
     int *bytes_length);
 
-int
-  main
-    (int argc,
-    char *argv [])
+// BAG Orig: This used to be main()
+// int
+//   main
+//     (int argc,
+//     char *argv [])
 
+int processData(char *dataStr, FILE *elaLog)
 { /* main for osdp-packet-decode */
 
   OSDP_CONTEXT *ctx;
@@ -79,7 +83,7 @@ int
   }
   else
   {
-    strcpy(osdp_message, argv [1]);
+    strcpy(osdp_message, dataStr);
     ui_mode = 1; // command line
   };
 
@@ -93,7 +97,11 @@ int
   ctx = &context;
   memset(ctx, 0, sizeof(*ctx));
   ctx->verbosity = 9;
+
+  // BAG Orig:  ctx->log = stdout;
   ctx->log = stdout;
+  //ctx->log = fopen("osdp-dump.log", "w");
+
   ctx->role = OSDP_ROLE_MONITOR;
   memset(&m, 0, sizeof(m));
     status = -2; // gotta be at least one octet (2 hexits)
@@ -106,7 +114,7 @@ int
       bytes_from_string(osdp_message, osdp_message_bytes, &osdp_message_length);
       m.ptr = (unsigned char *)osdp_message_bytes;
       m.lth = osdp_message_length;
-      status = osdp_parse_message (ctx, OSDP_ROLE_MONITOR, &m, &returned_hdr);
+      status = osdp_parse_message (ctx, OSDP_ROLE_MONITOR, &m, &returned_hdr, elaLog);
       if (status EQUALS ST_OK)
         (void)monitor_osdp_message (ctx, &m);
       else
@@ -114,7 +122,7 @@ int
     };
   if (status != ST_OK)
     printf("dump-osdp: terminating with status %d.\n", status);
-  printf("</BODY></HTML>\n");
+//  printf("</BODY></HTML>\n");
 
   return (0);
 
