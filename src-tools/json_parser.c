@@ -43,8 +43,12 @@ int main(int argc, char *argv[]) {
 
         json_t *timeSec = json_object_get(root, "timeSec");
         json_t *data = json_object_get(root, "data");
+        json_t *timeNano = json_object_get(root, "timeNano");
 
-        if (!json_is_string(timeSec) || !json_is_string(data)) {
+        if (!json_is_string(timeSec) ||
+            !json_is_string(data)    ||
+            !json_is_string(timeNano)
+        ) {
             fprintf(stderr, "Invalid JSON format in line: %s\n", line);
             json_decref(root);
             continue;
@@ -52,11 +56,13 @@ int main(int argc, char *argv[]) {
 
         const char *timeSecStr = json_string_value(timeSec);
         printf("timeSec: %s\n", timeSecStr);
+        const char *timeNanoStr = json_string_value(timeNano);
+        printf("timeNano: %s\n", timeNanoStr);
         const char *dataStr = json_string_value(data);
         printf("data: %s\n", dataStr);
 
         if (strlen(dataStr) >= 8) {
-            fprintf(elaLog, "%s ", timeSecStr);
+            fprintf(elaLog, "%s %s", timeSecStr, timeNanoStr);
             processData((char *)dataStr, elaLog);
         }
 
